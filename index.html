@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل وبنك البيئات التعليمية التفاعلية المدمجة لمهارات المستقبل | جامعة أم القرى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --uqu-teal: #00635B;
+      --uqu-teal-dark: #004943;
+      --uqu-teal-light: #E6F2F1;
+      --uqu-gold: #B89445;
+      --uqu-gold-light: #FBF6EA;
+      --bg-page: #F5F7F7;
+      --bg-card: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #52606D;
+      --border: #DCE3E3;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(0, 99, 91, 0.08);
+      --shadow-hover: 0 12px 28px rgba(0, 99, 91, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--uqu-teal-dark) 0%, var(--uqu-teal) 100%);
+      color: #FFFFFF;
+      padding: 1.75rem 1.5rem 1.25rem;
+      border-bottom: 4px solid var(--uqu-gold);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--uqu-gold);
+      display: inline-block;
+    }
+
+    header h1 {
+      font-size: clamp(1.4rem, 2.5vw, 2.05rem);
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    header p.subtitle {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 860px;
+    }
+
+    nav.tabs {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .tabs-inner {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding: 0.6rem 1.5rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.6rem 1.15rem;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--uqu-teal-light);
+      color: var(--uqu-teal-dark);
+    }
+
+    .tab-btn.active {
+      background: var(--uqu-teal);
+      color: #FFFFFF;
+      border-color: var(--uqu-teal-dark);
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .intro-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--uqu-teal);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    .intro-card h2 {
+      color: var(--uqu-teal-dark);
+      font-size: 1.3rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .intro-card p + p {
+      margin-top: 0.55rem;
+    }
+
+    .supervisor-note {
+      margin-top: 0.85rem;
+      background: var(--uqu-gold-light);
+      border: 1px solid #E5CE94;
+      border-right: 4px solid var(--uqu-gold);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-size: 0.93rem;
+      color: #5C4410;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--uqu-gold);
+    }
+
+    .stat-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--uqu-teal);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--uqu-teal-dark);
+      margin: 1.5rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      background: var(--uqu-gold);
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .quick-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--uqu-teal);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .unit-num-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--uqu-teal-dark);
+      background: var(--uqu-teal-light);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .quick-card h3 {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .tag-web2 {
+      background: #E6F2F1;
+      color: #004943;
+      border: 1px solid #B7DCD8;
+    }
+
+    .tag-web3 {
+      background: #FBF6EA;
+      color: #7D5E18;
+      border: 1px solid #E5CE94;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      background: var(--bg-card);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--uqu-teal);
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .unit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .unit-card-header {
+      background: var(--uqu-teal-light);
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .unit-card-header h3 {
+      font-size: 1.12rem;
+      color: var(--uqu-teal-dark);
+      margin-top: 0.25rem;
+    }
+
+    .unit-card-body {
+      padding: 1.15rem 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .meta-block h4 {
+      font-size: 0.85rem;
+      color: var(--uqu-teal);
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-block ul {
+      padding-right: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .meta-block p {
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      background: var(--uqu-teal);
+      color: #FFFFFF;
+      transition: background 0.2s;
+    }
+
+    .btn-link:hover {
+      background: var(--uqu-teal-dark);
+    }
+
+    .btn-link.secondary {
+      background: #F1F5F9;
+      color: var(--uqu-teal-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-link.secondary:hover {
+      background: var(--uqu-teal-light);
+    }
+
+    footer {
+      background: var(--uqu-teal-dark);
+      color: rgba(255, 255, 255, 0.88);
+      text-align: center;
+      padding: 1.15rem 1rem;
+      font-size: 0.88rem;
+      border-top: 3px solid var(--uqu-gold);
+    }
+
+    @media (max-width: 640px) {
+      .units-grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 1.25rem 1rem;
+      }
+      main {
+        padding: 1.25rem 1rem 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-badge">
+          <span class="brand-dot"></span>
+          <span>جامعة أم القرى • كلية التربية • قسم المناهج وطرق التدريس</span>
+        </div>
+        <div class="brand-badge">
+          <span>مقرر تقنية المعلومات والاتصالات في التعليم</span>
+        </div>
+      </div>
+      <h1>دليل وبنك البيئات التعليمية التفاعلية المدمجة لمهارات المستقبل</h1>
+      <p class="subtitle">مشروع ضمن مقرر <strong>تقنية المعلومات والاتصالات في التعليم</strong> بإشراف <strong>أ.د. أماني حمد منصور الشعيبي</strong> ومتابعتها</p>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="التنقل الرئيسي">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="home">الرئيسية</button>
+      <button class="tab-btn" data-tab="units">الوحدات التعليمية (8)</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="intro-card">
+        <h2>مقدمة المشروع</h2>
+        <p>
+          يُعد هذا الموقع مشروعاً ضمن مقرر <strong>تقنية المعلومات والاتصالات في التعليم</strong> بقسم المناهج وطرق التدريس في كلية التربية بجامعة أم القرى، وقد أُنجز بإشراف <strong>أ.د. أماني حمد منصور الشعيبي</strong> ومتابعتها المستمرة.
+        </p>
+        <p>
+          يجمع المعرض نتاجات المجموعات الثماني في بناء بيئات تعليمية تفاعلية مدمجة توظّف أدوات <strong>الويب 2.0 (Web 2.0)</strong> التشاركية مع تطبيقات <strong>الويب 3.0 (Web 3.0)</strong> والذكاء الاصطناعي التوليدي لخدمة مهارات المستقبل.
+        </p>
+        <div class="supervisor-note">
+          <strong>الإشراف والمتابعة:</strong> أ.د. أماني حمد منصور الشعيبي — مقرر تقنية المعلومات والاتصالات في التعليم.
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">8</div>
+          <div class="stat-label">وحدات تعليمية تفاعلية</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2.0 + 3.0</div>
+          <div class="stat-label">تكامل الويب التشاركي والذكاء الاصطناعي</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">تغطية المجموعات الثماني</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">بوابات الوحدات الثماني السريعة</h2>
+      <div class="quick-grid" id="home-quick-grid"></div>
+    </section>
+
+    <!-- UNITS VIEW -->
+    <section id="view-units" class="view">
+      <div class="filter-bar">
+        <input type="text" id="unit-search" class="search-input" placeholder="ابحث باسم الوحدة، أداة تقنية، أو اسم طالبة..." />
+        <span style="font-size: 0.85rem; color: var(--text-muted);" id="unit-count-label">عرض 8 وحدات</span>
+      </div>
+      <div class="units-grid" id="units-container"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    جامعة أم القرى • كلية التربية • قسم المناهج وطرق التدريس • مشروع مقرر تقنية المعلومات والاتصالات في التعليم — إشراف ومتابعة أ.د. أماني حمد منصور الشعيبي
+  </footer>
+
+  <script>
+    const unitsData = [
+      {
+        num: 1,
+        title: "أخلاقيات الاستخدام الذكي للتقنية",
+        idea: "بيئة مدمجة لتوعية الطلاب بكيفية استخدام الذكاء الاصطناعي بمسؤولية.",
+        web2: ["Padlet"],
+        web3: ["Botpress (مساعد ذكي)"],
+        members: [
+          "أماني العصيمي",
+          "ابتهال آل فارس",
+          "ريفان السلمي",
+          "وجدان الفهمي",
+          "مرفت العتيبي"
+        ],
+        links: [
+          { label: "الموقع الرئيسي (Padlet)", url: "https://padlet.com/refan11/padlet-s025kuo0zdo8pixzdfde" },
+          { label: "أداة مساندة (Botpress)", url: "https://cdn.botpress.cloud/webchat/v5.0/shareable.html?configUrl=https://files.bpcontent.cloud/2026/11/23/01/20261123010152-JOOJ208B.json" }
+        ]
+      },
+      {
+        num: 2,
+        title: "البحث العلمي والتوثيق الميسر",
+        idea: "بيئة تساعد غير المتخصصين على فهم خطوات تنظيم المراجع وتلخيص الأوراق العلمية.",
+        web2: ["Canva", "Google Sites"],
+        web3: ["Elicit", "ChatGPT"],
+        members: [
+          "سهى سلمان المالكي — مدخل إلى البحث العلمي ومفاهيمه",
+          "تهاني سلطان حكمي — البحث الذكي باستخدام منصة Elicit",
+          "رشا عبود الحربي — تلخيص الأوراق العلمية واستخراج الأفكار",
+          "شهد سلطان الحارثي — تصميم الخريطة الذهنية التشاركية (Canva)",
+          "أمل حمود العتيبي — تنظيم المراجع والتوثيق وفق APA 7",
+          "لمى طلال الذيابي — إعداد التقويم التفاعلي"
+        ],
+        links: [
+          { label: "موقع الوحدة (Google Sites)", url: "https://sites.google.com/view/uqu-research-citation" }
+        ]
+      },
+      {
+        num: 3,
+        title: "مهارات التواصل والتفكير النقدي",
+        idea: "بيئة تفاعلية لتعزيز مهارات الحوار والمناقشة عبر الويب وتوليد مواقف واقعية.",
+        web2: ["Padlet", "Canva"],
+        web3: ["ChatGPT / Gemini", "Claude"],
+        members: [
+          "أسماء حميد",
+          "بيادر الشهري",
+          "وعد الدويلة"
+        ],
+        links: [
+          { label: "رابط الوحدة (Canva)", url: "https://canva.link/21ehe8g4zcnn64l" },
+          { label: "أداة مساندة (Padlet)", url: "https://padlet.com/byader1556/padlet-s025z2dx49yiruoccysd" }
+        ]
+      },
+      {
+        num: 4,
+        title: "المواطنة والأمان الرقمي",
+        idea: "بيئة تعليمية مصغرة لتعزيز الوعي الرقمي وحماية الخصوصية والأمان الإلكتروني.",
+        web2: ["Genially", "Canva"],
+        web3: ["Claude.ai"],
+        members: [
+          "تسنيم الطيب",
+          "إيمان الأهدل",
+          "عبير العجلاني",
+          "عبير الشنقيطي",
+          "رحاب الزهراني"
+        ],
+        links: [
+          { label: "رابط الموقع", url: "https://boisterous-youtiao-07a3ad.netlify.app" },
+          { label: "رابط اللعبة (Genially)", url: "https://view.genially.com/6af8de6a334ec958bfae1bfd" }
+        ]
+      },
+      {
+        num: 5,
+        title: "مهارات التعلم الذاتي والتطوير المهني",
+        idea: "وحدة تفاعلية مدمجة على Notion تقود المتعلم من تشخيص احتياجاته لبناء خطة تطوير مهني.",
+        web2: ["Notion", "Canva"],
+        web3: ["مساعد الذكاء الاصطناعي المدمج"],
+        members: [
+          "نورة العصيمي — التنسيق وتأسيس دفتر Notion وموقع الوحدة",
+          "فاطمة عتيق الحربي — الإطار النظري ومكتبة المصادر",
+          "رحاب القرني — التقييم الذاتي وخطة التطوير المهني",
+          "نورة التويم — مساعد الذكاء الاصطناعي وضوابط استخدامه",
+          "فاطمة محمد الحربي — الأنشطة والتقويم ودليل الاستخدام"
+        ],
+        links: [
+          { label: "موقع الوحدة (Canva)", url: "https://canva.link/3yng4be1bq2guxp" },
+          { label: "دفتر Notion", url: "https://elfin-side-b17.notion.site" }
+        ]
+      },
+      {
+        num: 6,
+        title: "العروض التقديمية والقصص الرقمية",
+        idea: "بيئة لتدريب الطالبات (ابتدائي ومتوسط) على تقديم الأفكار بقصص وعروض تفاعلية.",
+        web2: ["Book Creator"],
+        web3: ["Gamma"],
+        members: [
+          "أثير القحطاني",
+          "فاطمة ياسين",
+          "روان الكعبي",
+          "رهف المرحبي"
+        ],
+        links: [
+          { label: "عرض Gamma", url: "https://gamma.app/docs/-fdepixi91cwblxh" },
+          { label: "قصة Book Creator", url: "https://read.bookcreator.com/library/-P9YOMxikX2JnJC2cFLn/book/RzZ9QZDMS1-IGhbCbPfKwA/Cykn1z12RYGLqkiKZwv81A" }
+        ]
+      },
+      {
+        num: 7,
+        title: "التلخيص الصوتي والبودكاست التعليمي",
+        idea: "تحويل المقالات والمفاهيم التعليمية إلى محتوى سمعي تفاعلي ونقاشي.",
+        web2: ["SoundCloud", "Canva site"],
+        web3: ["ElevenLabs", "Adobe Podcast"],
+        members: [
+          "سارة بابقي — منسقة الوحدة والمحتوى النصي",
+          "حنان سعيد — أدوات Web 3.0 والهندسة الصوتية",
+          "مشاعل السلمي — بيئة النشر التفاعلية (SoundCloud)",
+          "مزون الشريف — صفحة Canva site ودليل الاستخدام"
+        ],
+        links: [
+          { label: "موقع الوحدة (Canva Site)", url: "https://gibbon-k7n7m2.my.canva.site/" }
+        ]
+      },
+      {
+        num: 8,
+        title: "التقييم الذاتي والخرائط التفاعلية",
+        idea: "بيئة لقياس المفاهيم الأساسية للمقررات العامة (ابتدائي ومتوسط) ببطاقات وأسئلة ذكية.",
+        web2: ["Quizlet / تطبيقات مشابهة"],
+        web3: ["Gemini Canvas", "Manus", "توليد أسئلة بالذكاء الاصطناعي"],
+        members: [
+          "جوهرة مهدي العيافي — أبجدية الأرقام (رياضيات ابتدائي 1–6)",
+          "حنين فواز السلمي — ديوان الحرف (لغة عربية ابتدائي 1–6)",
+          "منيرة سعود الذيب — مختبر الفضول (علوم ابتدائي 1–6)",
+          "حصة ضحيان الأحمري — بوصلة المتوسط (رياضيات، علوم، عربي)"
+        ],
+        links: [
+          { label: "موقع الوحدة (Digital Courses)", url: "https://sme-co-drsaud.clicksitepages.com/digital-courses-showcase-ar-0vodit26hfz" }
+        ]
+      }
+    ];
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const views = document.querySelectorAll('.view');
+
+    function switchTab(target) {
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === target));
+      views.forEach(v => v.classList.toggle('active', v.id === 'view-' + target));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    const quickGrid = document.getElementById('home-quick-grid');
+    unitsData.forEach(u => {
+      const card = document.createElement('div');
+      card.className = 'quick-card';
+      card.innerHTML = `
+        <div>
+          <span class="unit-num-badge">الوحدة ${u.num}</span>
+          <h3>${u.title}</h3>
+          <p style="font-size:0.84rem;color:var(--text-muted);">${u.idea}</p>
+        </div>
+        <div class="tags">
+          ${u.web2.map(t => `<span class="tag tag-web2">Web 2.0: ${t}</span>`).join('')}
+          ${u.web3.map(t => `<span class="tag tag-web3">Web 3.0: ${t}</span>`).join('')}
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        switchTab('units');
+        const el = document.getElementById('unit-card-' + u.num);
+        if (el) {
+          setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
+        }
+      });
+      quickGrid.appendChild(card);
+    });
+
+    const unitsContainer = document.getElementById('units-container');
+    const unitCountLabel = document.getElementById('unit-count-label');
+
+    function renderUnits(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const filtered = unitsData.filter(u => {
+        const hay = [
+          u.title, u.idea,
+          ...u.web2, ...u.web3, ...u.members
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      unitCountLabel.textContent = `عرض ${filtered.length} من ${unitsData.length} وحدات`;
+      unitsContainer.innerHTML = '';
+
+      filtered.forEach(u => {
+        const card = document.createElement('article');
+        card.className = 'unit-card';
+        card.id = 'unit-card-' + u.num;
+
+        const linksHtml = u.links.map((l, idx) => {
+          const isExternal = l.url.startsWith('http');
+          const attrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+          return `<a href="${l.url}" ${attrs} class="btn-link ${idx > 0 ? 'secondary' : ''}">${l.label}${isExternal ? ' ↗' : ''}</a>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="unit-card-header">
+            <span class="unit-num-badge">المجموعة ${u.num}</span>
+            <h3>${u.title}</h3>
+            <div class="tags">
+              ${u.web2.map(t => `<span class="tag tag-web2">${t}</span>`).join('')}
+              ${u.web3.map(t => `<span class="tag tag-web3">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="unit-card-body">
+            <div class="meta-block">
+              <h4>فكرة الوحدة</h4>
+              <p>${u.idea}</p>
+            </div>
+            <div class="meta-block">
+              <h4>فريق العمل وتوزيع الأدوار</h4>
+              <ul>
+                ${u.members.map(m => `<li>${m}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="links-row">
+              ${linksHtml}
+            </div>
+          </div>
+        `;
+        unitsContainer.appendChild(card);
+      });
+    }
+
+    renderUnits();
+    document.getElementById('unit-search').addEventListener('input', e => renderUnits(e.target.value));
+  </script>
+</body>
+</html>
